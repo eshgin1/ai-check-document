@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./mock-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
